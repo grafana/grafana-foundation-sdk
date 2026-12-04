@@ -5,3 +5,16 @@ passes:
   - fields_set_default:
       defaults:
         timeseries.Options.legend: { placement: "bottom", displayMode: "list", calcs: [] }
+
+  # The `annotations` option is missing from the kind-registry v11.6.x schemas.
+  # Added upstream in Grafana v12.4, via `common.OptionsWithAnnotations` in `panelcfg.cue`.
+  # See: https://github.com/grafana/grafana-foundation-sdk/issues/1297
+  # TODO: remove once panel schemas are sourced from grafana/grafana.
+  # See: https://github.com/grafana/grafana-foundation-sdk/issues/1141
+  - add_fields:
+      to: timeseries.Options
+      fields:
+        - name: annotations
+          type:
+            kind: ref
+            ref: { referred_pkg: common, referred_type: VizAnnotations }
