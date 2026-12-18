@@ -6,6 +6,7 @@ import (
 	linuxNodeOverview "github.com/grafana/grafana-foundation-sdk/examples/go/linux-node-overview/builder"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumiverse/pulumi-grafana/sdk/go/grafana"
+	"github.com/pulumiverse/pulumi-grafana/sdk/go/grafana/oss"
 )
 
 func main() {
@@ -28,7 +29,7 @@ func main() {
 			return err
 		}
 
-		pulumiDashboard, err := grafana.NewDashboard(ctx, *sampleDashboard.Uid, &grafana.DashboardArgs{
+		pulumiDashboard, err := oss.NewDashboard(ctx, *sampleDashboard.Uid, &oss.DashboardArgs{
 			ConfigJson: pulumi.String(dashboardJson),
 		}, pulumi.Provider(grafanaProvider))
 		if err != nil {
