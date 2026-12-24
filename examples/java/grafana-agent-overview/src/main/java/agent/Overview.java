@@ -3,7 +3,7 @@ package agent;
 import com.grafana.foundation.common.TableFooterOptionsBuilder;
 import com.grafana.foundation.dashboard.DataTransformerConfig;
 import com.grafana.foundation.dashboard.DynamicConfigValue;
-import com.grafana.foundation.table.PanelBuilder;
+import com.grafana.foundation.table.TablePanelBuilder;
 import com.grafana.foundation.units.Constants;
 
 import java.util.List;
@@ -13,8 +13,8 @@ import static agent.Common.datasourceRef;
 import static agent.Common.tablePrometheusQuery;
 
 public class Overview {
-    static PanelBuilder runningInstancesTable() {
-        return new PanelBuilder().
+    static TablePanelBuilder runningInstancesTable() {
+        return new TablePanelBuilder().
                 title("Running instances").
                 description("General statistics of running grafana agent instances.").
                 height(7).

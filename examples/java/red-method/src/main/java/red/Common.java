@@ -1,12 +1,12 @@
 package red;
 
 import com.grafana.foundation.common.*;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 
 public class Common {
 
-    static PanelBuilder defaultTimeSeries() {
-        return new PanelBuilder().
+    static TimeseriesPanelBuilder defaultTimeSeries() {
+        return new TimeseriesPanelBuilder().
                 lineWidth(1.0).
                 fillOpacity(30.0).
                 showPoints(VisibilityMode.NEVER).

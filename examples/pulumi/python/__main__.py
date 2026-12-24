@@ -18,7 +18,7 @@ if __name__ == '__main__':
     dashboard_json = JSONEncoder(
         sort_keys=True, indent=2).encode(dashboard)
 
-    pulumi_dashboard = grafana.dashboard.Dashboard(dashboard.uid,
+    pulumi_dashboard = grafana.oss.Dashboard(dashboard.uid,
                                                    config_json=dashboard_json,
                                                    opts=pulumi.ResourceOptions(providers=[provider]))
 

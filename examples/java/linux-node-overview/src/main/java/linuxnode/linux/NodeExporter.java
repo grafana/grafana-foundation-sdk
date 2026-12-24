@@ -1,5 +1,6 @@
 package linuxnode.linux;
 
+import com.grafana.foundation.common.DataSourceRef;
 import com.grafana.foundation.cog.Builder;
 import com.grafana.foundation.dashboard.*;
 

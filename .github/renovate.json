@@ -1,7 +1,59 @@
 {
     "ignorePaths": [
-        "**/examples/**",
         "**/node_modules/**",
         "**/vendor/**"
-    ]
+    ],
+    "packageRules": [
+        {
+            "description": "The SDK's own published packages are pinned by examples/scripts to the last release; bumping them on every release would create a PR per language per release, and each merge refreshes the 'Next release' PR. Bump them deliberately instead.",
+            "matchPackageNames": [
+                "grafana_foundation_sdk",
+                "com.grafana:grafana-foundation-sdk",
+                "@grafana/grafana-foundation-sdk",
+                "github.com/grafana/grafana-foundation-sdk/go",
+                "github.com/grafana/grafana-foundation-sdk/examples/**"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Low-priority: all non-major npm devDependencies (build tooling for the TypeScript SDK) in a single PR",
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["devDependencies"],
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
+            "groupName": "typescript dev dependencies"
+        },
+        {
+            "description": "Low-priority: major npm devDependencies in a single PR, kept apart from the minor/patch one since they usually need config changes",
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["devDependencies"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "typescript dev dependencies (major)"
+        },
+        {
+            "description": "Low-priority: the pinned docs/mypy tooling in requirements.txt in a single PR",
+            "matchManagers": ["pip_requirements"],
+            "groupName": "python docs tooling"
+        },
+        {
+            "description": "Low-priority: GitHub Actions (non-major) in a single PR",
+            "matchManagers": ["github-actions"],
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+            "groupName": "github actions"
+        },
+        {
+            "description": "Low-priority: Go modules of the helper scripts (add-resource, dashboard-converter) in a single PR",
+            "matchManagers": ["gomod"],
+            "matchFileNames": ["scripts/**"],
+            "groupName": "go scripts dependencies"
+        },
+        {
+            "description": "Low-priority: devbox packages in a single PR (devbox.lock has to be regenerated anyway)",
+            "matchManagers": ["devbox"],
+            "groupName": "devbox packages"
+        }
+    ],
+    "vulnerabilityAlerts": {
+        "description": "Security fixes keep their own PR, never folded into a group",
+        "groupName": null
+    }
 }

@@ -1,12 +1,12 @@
 package agent;
 
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 import com.grafana.foundation.units.Constants;
 
 import static agent.Common.*;
 
 public class Retrieval {
-    static PanelBuilder avgScrapeIntervalDurationTimeSeries() {
+    static TimeseriesPanelBuilder avgScrapeIntervalDurationTimeSeries() {
         return defaultTimeSeries().
                 title("Average Scrape Interval Duration").
                 description("Actual intervals between scrapes.").
@@ -17,11 +17,11 @@ public class Retrieval {
                                 "rate(prometheus_target_interval_length_seconds_sum{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]) / rate(prometheus_target_interval_length_seconds_count{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])",
                                 "{{instance}} {{interval}} configured"
                         ).
-                        intervalFactor(2.0)
+                        intervalFactor(2L)
                 );
     }
 
-    static PanelBuilder scrapeFailuresTimeSeries() {
+    static TimeseriesPanelBuilder scrapeFailuresTimeSeries() {
         return defaultTimeSeries().
                 title("Scrape failures").
                 description("Shows all scrape failures (sample limit exceeded, duplicate, out of bounds, out of order).").
@@ -53,7 +53,7 @@ public class Retrieval {
                 );
     }
 
-    static PanelBuilder appendedSamplesTimeSeries() {
+    static TimeseriesPanelBuilder appendedSamplesTimeSeries() {
         return defaultTimeSeries().
                 title("Appended Samples").
                 description("Total number of samples appended to the WAL.").

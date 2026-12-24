@@ -1,12 +1,12 @@
 package agent;
 
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 import com.grafana.foundation.units.Constants;
 
 import static agent.Common.*;
 
 public class Discovery {
-    static PanelBuilder targetSyncTimeSeries() {
+    static TimeseriesPanelBuilder targetSyncTimeSeries() {
         return defaultTimeSeries().
                 title("Target Sync").
                 description("Actual interval to sync the scrape pool.").
@@ -20,7 +20,7 @@ public class Discovery {
                 );
     }
 
-    static PanelBuilder targetsTimeSeries() {
+    static TimeseriesPanelBuilder targetsTimeSeries() {
         return defaultTimeSeries().
                 title("Targets").
                 description("Discovered targets by prometheus service discovery.").

@@ -1,10 +1,10 @@
 package agent;
 
 import com.grafana.foundation.common.*;
-import com.grafana.foundation.dashboard.DataSourceRef;
+import com.grafana.foundation.common.DataSourceRef;
 import com.grafana.foundation.prometheus.DataqueryBuilder;
 import com.grafana.foundation.prometheus.PromQueryFormat;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 
 public class Common {
     static DataSourceRef datasourceRef() {
@@ -20,12 +20,12 @@ public class Common {
                 expr(query).
                 format(PromQueryFormat.TABLE).
                 instant().
-                intervalFactor(2.0).
+                intervalFactor(2L).
                 refId(refId);
     }
 
-    static PanelBuilder defaultTimeSeries() {
-        return new PanelBuilder().
+    static TimeseriesPanelBuilder defaultTimeSeries() {
+        return new TimeseriesPanelBuilder().
                 height(7).
                 span(12).
                 lineWidth(1.0).

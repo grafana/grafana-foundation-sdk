@@ -1,6 +1,6 @@
 package linuxnode;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.grafana.relocated.jackson.core.JsonProcessingException;
 import linuxnode.linux.NodeExporter;
 
 public class Main {
