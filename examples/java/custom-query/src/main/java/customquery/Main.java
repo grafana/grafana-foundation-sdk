@@ -1,10 +1,10 @@
 package customquery;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.grafana.relocated.jackson.core.JsonProcessingException;
 import com.grafana.foundation.cog.variants.Registry;
 import com.grafana.foundation.dashboard.Dashboard;
 import com.grafana.foundation.dashboard.DashboardBuilder;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,7 +12,7 @@ public class Main {
 
         Dashboard dashboard = new DashboardBuilder("[Example] Custom query").
                 uid("example-custom-query").
-                withPanel(new PanelBuilder().
+                withPanel(new TimeseriesPanelBuilder().
                     title("Sample panel").
                     withTarget(new customquery.CustomQueryBuilder("query-here"))
                 ).

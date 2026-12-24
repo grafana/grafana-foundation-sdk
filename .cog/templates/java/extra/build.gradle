@@ -5,7 +5,7 @@ plugins {
     id 'io.github.gradle-nexus.publish-plugin' version '2.0.0'
     {{- end }}
     id 'signing'
-    id 'com.gradleup.shadow' version '8.3.9'
+    id 'com.gradleup.shadow' version '9.6.1'
 }
 
 group = "com.grafana"
@@ -56,7 +56,7 @@ allprojects {
 }
 
 dependencies {
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.1'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
 }
 
 tasks.withType(Javadoc).configureEach {

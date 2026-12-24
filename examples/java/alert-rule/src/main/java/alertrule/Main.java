@@ -3,12 +3,13 @@ package alertrule;
 import java.util.List;
 import java.util.Map;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.grafana.relocated.jackson.core.JsonProcessingException;
 import com.grafana.foundation.alerting.QueryBuilder;
 import com.grafana.foundation.alerting.RelativeTimeRange;
 import com.grafana.foundation.alerting.RuleBuilder;
 import com.grafana.foundation.alerting.RuleGroupBuilder;
-import com.grafana.foundation.dashboard.DataSourceRef;
+import com.grafana.foundation.common.DataSourceRef;
+import com.grafana.foundation.expr.ExprBuilder;
 import com.grafana.foundation.expr.ExprTypeThresholdConditionsBuilder;
 import com.grafana.foundation.expr.ExprTypeThresholdConditionsEvaluatorBuilder;
 import com.grafana.foundation.expr.ExprTypeThresholdConditionsEvaluatorType;
@@ -38,11 +39,11 @@ public class Main {
         
         QueryBuilder queryB = new QueryBuilder("B")
                 .datasourceUid("__expr__")
-                .model(new TypeThresholdBuilder()
+                .model(new ExprBuilder().typeThreshold(new TypeThresholdBuilder()
                         .conditions(List.of(thresholdCondition))
                         .datasource(new DataSourceRef("__expr__", "__expr__"))
                         .expression("A")
-                        .refId("B"));
+                        .refId("B")));
 
         RuleBuilder ruleBuilder = new RuleBuilder("[Example] Rule")
                 .queries(List.of(queryA, queryB))
