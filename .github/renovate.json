@@ -5,6 +5,17 @@
     ],
     "packageRules": [
         {
+            "description": "The SDK's own published packages are pinned by examples/scripts to the last release; bumping them on every release would create a PR per language per release, and each merge refreshes the 'Next release' PR. Bump them deliberately instead.",
+            "matchPackageNames": [
+                "grafana_foundation_sdk",
+                "com.grafana:grafana-foundation-sdk",
+                "@grafana/grafana-foundation-sdk",
+                "github.com/grafana/grafana-foundation-sdk/go",
+                "github.com/grafana/grafana-foundation-sdk/examples/**"
+            ],
+            "enabled": false
+        },
+        {
             "description": "Low-priority: all non-major npm devDependencies (build tooling for the TypeScript SDK) in a single PR",
             "matchManagers": ["npm"],
             "matchDepTypes": ["devDependencies"],
