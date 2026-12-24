@@ -12,11 +12,11 @@
   },
   "dependencies": {
     "@grafana/grafana-foundation-sdk": "file:../../../typescript",
-    "tslib": "~2.6"
+    "tslib": "~2.9.1"
   },
   "devDependencies": {
-    "@types/node": "20.19.33",
+    "@types/node": "26.6.12",
     "ts-node": "10.9.2",
-    "typescript": "5.3.3"
+    "typescript": "5.9.3"
   }
 }
