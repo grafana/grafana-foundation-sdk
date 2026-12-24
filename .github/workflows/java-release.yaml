@@ -32,7 +32,8 @@ jobs:
           devbox-version: ${{ env.DEVBOX_VERSION }}
 
       - name: Get secrets
-        uses: grafana/shared-workflows/actions/get-vault-secrets@c2f1df59dba624b3fd509e5181aa8da5217120c0
+        id: get-secrets
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           repo_secrets: |
             MAVEN_USERNAME=secrets:maven_username
@@ -43,10 +44,10 @@ jobs:
 
       - name: Publish package 📦
         env:
-          MAVEN_USERNAME: ${{ env.MAVEN_USERNAME }}
-          MAVEN_PASSWORD: ${{ env.MAVEN_PASSWORD }}
-          GPG_PASSPHRASE: ${{ env.GPG_PASSPHRASE }}
-          GPG_PUBLIC_KEY: ${{ env.GPG_PUBLIC_KEY }}
-          GPG_PRIVATE_KEY: ${{ env.GPG_PRIVATE_KEY }}
+          MAVEN_USERNAME: ${{ fromJSON(steps.get-secrets.outputs.secrets).MAVEN_USERNAME }}
+          MAVEN_PASSWORD: ${{ fromJSON(steps.get-secrets.outputs.secrets).MAVEN_PASSWORD }}
+          GPG_PASSPHRASE: ${{ fromJSON(steps.get-secrets.outputs.secrets).GPG_PASSPHRASE }}
+          GPG_PUBLIC_KEY: ${{ fromJSON(steps.get-secrets.outputs.secrets).GPG_PUBLIC_KEY }}
+          GPG_PRIVATE_KEY: ${{ fromJSON(steps.get-secrets.outputs.secrets).GPG_PRIVATE_KEY }}
         run: |
           devbox run -- "cd java ; gradle publishToSonatype closeAndReleaseSonatypeStagingRepository"
