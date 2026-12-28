@@ -71,7 +71,7 @@ jobs:
           fetch-depth: 0
       - name: Build and Push Image
         id: build
-        uses: grafana/shared-workflows/actions/docker-build-push-image@210fd8662ec62738ab1ae6d890ef3ffed5a77a86 # docker-build-push-image/v0.3.5
+        uses: grafana/shared-workflows/actions/docker-build-push-image@0f0971f0ea6eaa0bda5e673a57d205cfefbbb79d # docker-build-push-image/v1.2
         with:
           registries: dockerhub
           dockerhub-repository: grafana/dashboard-converter
