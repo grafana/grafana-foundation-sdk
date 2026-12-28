@@ -5,14 +5,14 @@ import com.grafana.foundation.common.FieldTextAlignment;
 import com.grafana.foundation.common.TableCellHeight;
 import com.grafana.foundation.common.TableFooterOptionsBuilder;
 import com.grafana.foundation.dashboard.*;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 import com.grafana.foundation.units.Constants;
 
 import java.util.List;
 import java.util.Map;
 
 public class Disk {
-    public static PanelBuilder diskIOTimeseries() {
+    public static TimeseriesPanelBuilder diskIOTimeseries() {
         return Common.defaultTimeSeries().
                 title("Disk I/O").
                 fillOpacity(0.0).
@@ -25,8 +25,8 @@ public class Disk {
                 ));
     }
 
-    public static com.grafana.foundation.table.PanelBuilder diskSpaceUsageTable() {
-        return new com.grafana.foundation.table.PanelBuilder().
+    public static com.grafana.foundation.table.TablePanelBuilder diskSpaceUsageTable() {
+        return new com.grafana.foundation.table.TablePanelBuilder().
                 title("Disk Space Usage").
                 align(FieldTextAlignment.AUTO).
                 unit(Constants.BytesSI).

@@ -1,1 +1,1 @@
-grafana_foundation_sdk==v0.0.11
+grafana_foundation_sdk==v0.0.22

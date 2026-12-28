@@ -1,7 +1,8 @@
 package red;
 
+import com.grafana.foundation.common.DataSourceRef;
 import com.grafana.foundation.testdata.DataqueryBuilder;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 import com.grafana.foundation.units.Constants;
 import com.grafana.foundation.dashboard.*;
 
@@ -42,7 +43,7 @@ public class Red {
         return builder;
     }
 
-    private static PanelBuilder requestRateTimeSeries() {
+    private static TimeseriesPanelBuilder requestRateTimeSeries() {
         return defaultTimeSeries().
                 title("Request rate").
                 description("Number of requests handled by the service, per second.").
@@ -53,7 +54,7 @@ public class Red {
                 );
     }
 
-    private static PanelBuilder errorRateTimeSeries() {
+    private static TimeseriesPanelBuilder errorRateTimeSeries() {
         return defaultTimeSeries().
                 title("Error rate").
                 description("Number of failed requests, per second.").
@@ -64,7 +65,7 @@ public class Red {
                 );
     }
 
-    private static PanelBuilder durationRateTimeSeries() {
+    private static TimeseriesPanelBuilder durationRateTimeSeries() {
         return defaultTimeSeries().
                 title("Duration").
                 description("Time taken to process the requests.").

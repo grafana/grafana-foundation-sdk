@@ -1,9 +1,9 @@
 package linuxnode.linux;
 
 import com.grafana.foundation.common.*;
-import com.grafana.foundation.dashboard.DataSourceRef;
+import com.grafana.foundation.common.DataSourceRef;
 import com.grafana.foundation.prometheus.PromQueryFormat;
-import com.grafana.foundation.timeseries.PanelBuilder;
+import com.grafana.foundation.timeseries.TimeseriesPanelBuilder;
 
 import java.util.List;
 
@@ -26,11 +26,11 @@ public class Common {
                 refId(ref);
     }
 
-    public static PanelBuilder defaultTimeSeries() {
+    public static TimeseriesPanelBuilder defaultTimeSeries() {
         DataSourceRef ref = new DataSourceRef();
         ref.type = "loki";
         ref.uid = "grafana-cloud-logs";
-        return new PanelBuilder().
+        return new TimeseriesPanelBuilder().
                 datasource(ref).
                 lineWidth(1.0).
                 fillOpacity(10.0).
@@ -43,8 +43,8 @@ public class Common {
                 );
     }
 
-    public static com.grafana.foundation.logs.PanelBuilder defaultLogs() {
-        return new com.grafana.foundation.logs.PanelBuilder().
+    public static com.grafana.foundation.logs.LogsPanelBuilder defaultLogs() {
+        return new com.grafana.foundation.logs.LogsPanelBuilder().
                 span(24).
                 datasource(new DataSourceRef("loki", "grafana-cloud-logs")).
                 showTime(true).
@@ -53,8 +53,8 @@ public class Common {
                 wrapLogMessage(true);
     }
 
-    public static com.grafana.foundation.gauge.PanelBuilder defaultGauge() {
-        return new com.grafana.foundation.gauge.PanelBuilder().
+    public static com.grafana.foundation.gauge.GaugePanelBuilder defaultGauge() {
+        return new com.grafana.foundation.gauge.GaugePanelBuilder().
                 orientation(VizOrientation.AUTO).
                 reduceOptions(new ReduceDataOptionsBuilder().
                         calcs(List.of("lastNotNull")).

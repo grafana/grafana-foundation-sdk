@@ -15,6 +15,9 @@ source "${__dir}/libs/logs.sh"
 notice "Go"
 ${__dir}/examples/go.sh
 
+notice "Java"
+${__dir}/examples/java.sh
+
 notice "PHP"
 ${__dir}/examples/php.sh
 

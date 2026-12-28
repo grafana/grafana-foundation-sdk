@@ -1,6 +1,6 @@
 package custompanel;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.grafana.relocated.jackson.annotation.JsonProperty;
 
 public class CustomPanelOptions {
     @JsonProperty("makeItBeautiful")
