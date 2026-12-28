@@ -5,8 +5,8 @@ import (
 
 	linuxNodeOverview "github.com/grafana/grafana-foundation-sdk/examples/go/linux-node-overview/builder"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/go/grafana"
-	"github.com/pulumiverse/pulumi-grafana/sdk/go/grafana/oss"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 )
 
 func main() {

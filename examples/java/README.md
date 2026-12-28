@@ -32,7 +32,7 @@ Each example showcases different aspects of building dashboards as code:
 ## Running the examples
 
 The examples don't ship a Gradle wrapper: install a JDK (17 or newer) and [Gradle](https://gradle.org/install/) yourself.
-They are tested with Gradle 8.14.6 and 9.9.4 on JDK 21.
+They are built and run in CI with Gradle 8.14.6 (the version pinned in `devbox.json`).
 
 Each example depends on the published `com.grafana:grafana-foundation-sdk` artifact from Maven Central. From an example's folder:
 

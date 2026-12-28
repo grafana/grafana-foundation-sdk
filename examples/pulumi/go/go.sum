@@ -172,8 +172,8 @@ github.com/pulumi/pulumi-cloud-sdk/go v1.20261223.0 h1:kOijEXkVYOjn8Tiz7AHTfzoYE
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261223.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
 github.com/pulumi/pulumi/sdk/v3 v3.283.0 h1:dMhvJz+ClwXqf//NOfGxpV8TJwdm1DDPQD6CiQkhxuQ=
 github.com/pulumi/pulumi/sdk/v3 v3.283.0/go.mod h1:PJREvd4kdD+cf84WZGc/4z31NyEOqnAFrIxb4iOxaKI=
-github.com/pulumiverse/pulumi-grafana/sdk v1.0.0 h1:9qLa98MV/0E/JTbsAfVo/w348FK19qDYI8C6Z5i8IDc=
-github.com/pulumiverse/pulumi-grafana/sdk v1.0.0/go.mod h1:UKCepGCFF9rLtTvdpqyW0HqJsz3Nx7UGkEkNZw0T77w=
+github.com/pulumiverse/pulumi-grafana/sdk/v3 v3.2.0 h1://itWVwtRw9VC96pObIciNw9LPyxHlkJf2PQ8fYF5O8=
+github.com/pulumiverse/pulumi-grafana/sdk/v3 v3.2.0/go.mod h1:Sb9NgTSybpbuOIC3Mk5Fo3sfYfA8ge0LpCHfkOnJgbI=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
 github.com/rivo/uniseg v0.4.7/go.mod h1:FN3SvrM+Zdj16jyLfmOkMNblXMcoc8DfTHruCPUcx88=
 github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=

@@ -7,7 +7,7 @@ replace github.com/grafana/grafana-foundation-sdk/examples/go/linux-node-overvie
 require (
 	github.com/grafana/grafana-foundation-sdk/examples/go/linux-node-overview v0.0.6
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
-	github.com/pulumiverse/pulumi-grafana/sdk v1.0.0
+	github.com/pulumiverse/pulumi-grafana/sdk/v3 v3.2.0
 )
 
 require (

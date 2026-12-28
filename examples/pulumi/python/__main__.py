@@ -19,8 +19,8 @@ if __name__ == '__main__':
         sort_keys=True, indent=2).encode(dashboard)
 
     pulumi_dashboard = grafana.oss.Dashboard(dashboard.uid,
-                                                   config_json=dashboard_json,
-                                                   opts=pulumi.ResourceOptions(providers=[provider]))
+                                             config_json=dashboard_json,
+                                             opts=pulumi.ResourceOptions(providers=[provider]))
 
     # Export the Name of the repository
     pulumi.export('dashboardUID', pulumi_dashboard.uid)

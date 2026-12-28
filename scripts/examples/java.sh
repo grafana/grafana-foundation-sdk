@@ -12,6 +12,12 @@ set -o pipefail
 __dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${__dir}/../libs/logs.sh"
 
+# The examples don't ship a Gradle wrapper: Gradle has to be installed (it's provided by devbox, see devbox.json).
+if ! command -v gradle >/dev/null 2>&1; then
+    error "gradle not found in PATH: run this script from a devbox shell (devbox run ...) or install Gradle"
+    exit 1
+fi
+
 declare -a examples=(
     "alert-rule"
     "custom-panel"
