@@ -1,13 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
   "packages": [
-    "python312@3.12.15",
+    "python312@3.12.16",
     "go@1.27",
-    "php83Packages.composer@2.10.3",
-    "php83Packages.phpstan@2.1.1",
+    "php83Packages.composer@2.11.4",
+    "php83Packages.phpstan@2.1.32",
     "yarn@1.22",
-    "gradle@8.14.6",
-    "php83@8.3.36"
+    "gradle@8.14.9",
+    "php83@8.3.38"
   ],
   "shell": {
     "init_hook": [
