@@ -3,7 +3,7 @@
   "main": "index.ts",
   "devDependencies": {
     "@types/node": "24.19.5",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "@grafana/grafana-foundation-sdk": "^0.0.22",
