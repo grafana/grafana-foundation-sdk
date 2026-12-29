@@ -264,14 +264,14 @@
     "build": "tsc -p ./tsconfig.json"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.21",
-    "@babel/plugin-transform-classes": "^7.29.20",
-    "@babel/plugin-transform-runtime": "^7.29.20",
-    "@babel/preset-env": "^7.29.20",
-    "@babel/preset-typescript": "^7.29.17",
-    "@grafana/tsconfig": "^2.2.0",
-    "babel-loader": "^10.1.1",
-    "typescript": "^5.9.3"
+    "@babel/core": "7.29.21",
+    "@babel/plugin-transform-classes": "7.29.20",
+    "@babel/plugin-transform-runtime": "7.29.20",
+    "@babel/preset-env": "7.29.20",
+    "@babel/preset-typescript": "7.29.17",
+    "@grafana/tsconfig": "2.2.0",
+    "babel-loader": "10.1.1",
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "tslib": "^2.9.1"
