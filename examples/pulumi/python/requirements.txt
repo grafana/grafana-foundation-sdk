@@ -1,3 +1,3 @@
-grafana_foundation_sdk==v0.0.22
+grafana_foundation_sdk==1769699998!10.1.0
 pulumi>=3.283.0,<4.0.0
 pulumiverse_grafana==3.2.0
