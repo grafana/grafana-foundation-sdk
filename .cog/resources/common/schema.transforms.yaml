@@ -41,6 +41,49 @@ passes:
                 - { kind: scalar, scalar: { scalar_kind: bool } }
                 - { kind: scalar, scalar: { scalar_kind: uint32 } }
 
+  #############################
+  # Panel annotations options #
+  #############################
+
+  # `common.VizAnnotations` is missing from the kind-registry v11.6.x schemas.
+  # Added upstream in `packages/grafana-schema/src/common/mudball.cue`:
+  # Grafana v12.4 (`multiLane`), extended in v13.0 (`clustering`, `lines`, `regions`).
+  # Upstream, `lines` and `regions` come from an embedded `AnnotationDisplayOptions`:
+  # they are flattened here. `AnnotationDisplayOptions` and `OptionsWithAnnotations`
+  # aren't added: panels get `annotations` via `add_fields`, so no generated type
+  # references them.
+  # See: https://github.com/grafana/grafana-foundation-sdk/issues/1297
+  # TODO: remove once `common` is sourced from grafana/grafana.
+  # See: https://github.com/grafana/grafana-foundation-sdk/issues/1141
+  - add_object:
+      object: common.VizAnnotations
+      as:
+        kind: struct
+        struct:
+          fields:
+            - name: multiLane
+              comments:
+                - Breaks out each annotation frame into multiple lanes on the x-axis
+              type: { kind: scalar, scalar: { scalar_kind: bool } }
+            - name: clustering
+              comments:
+                - Sets whether clustering is enabled. Set as a number to provide for threshold customization in the future without breaking API changes. Any value > 0 will enable clustering.
+              type: { kind: scalar, scalar: { scalar_kind: float64 } }
+            - name: lines
+              type:
+                kind: struct
+                struct:
+                  fields:
+                    - name: width
+                      type: { kind: scalar, scalar: { scalar_kind: float64 } }
+            - name: regions
+              type:
+                kind: struct
+                struct:
+                  fields:
+                    - name: opacity
+                      type: { kind: scalar, scalar: { scalar_kind: float64 } }
+
   ###############
   # table panel #
   ###############
