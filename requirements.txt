@@ -29,11 +29,11 @@ pathspec==1.1.1
 platformdirs==4.16.0
 pycparser==3.12
 Pygments==2.21.1
-pymdown-extensions==14.0.1
+pymdown-extensions==14.1
 python-dateutil==4.0.0
 PyYAML==6.0.5
 pyyaml_env_tag==1.1
-regex==2026.12.25
+regex==2026.12.32
 requests==2.34.2
 six==1.17.0
 toml==0.10.2
